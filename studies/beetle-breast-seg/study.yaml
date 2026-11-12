@@ -1,0 +1,93 @@
+tags:
+- breast
+- segmentation
+- dcis
+- invasive-carcinoma
+- error-taxonomy
+- external-validation
+- wsi
+- nnu-net
+- benchmark
+status: new
+status_history:
+- status: new
+  date: '2026-11-12'
+  note: Added by atul
+datasets:
+- id: beetle
+  role: development
+- id: tiger
+  role: development
+- id: tcga
+  role: development
+- id: bracs
+  role: external-validation
+- id: beetle
+  role: benchmark
+risks:
+- BRACS labels are lesion-level ROI diagnoses, not pixel masks; the external test is a lesion-level proxy (invasive
+  fraction per ROI), not Dice
+- BRACS ROIs are 0.25 µm/px (Aperio AT2) and cropped tightly; the BEETLE model expects 0.5 µm/px with surrounding
+  context, so missing context may itself cause in situ/invasive errors (the authors note this for biopsy fragments).
+  Compare ROI-only with ROI-in-WSI context on the BRACS WSIs
+- BEETLE annotations are partly sparse and partly remapped from TIGER/BCSS (163 slides); out-of-fold 'errors' may
+  be label errors. The taxonomy must have a 'reference label wrong' category
+- 'Evaluation labels are sequestered: per-ROI errors on the BEETLE evaluation set cannot be inspected; only leaderboard
+  aggregates are available'
+- 'Licences: BEETLE CC BY-NC-SA 4.0, TIGER CC BY-NC 4.0, BRACS terms not stated on the site (paper CC BY-NC); research
+  use only, never commit masks or tiles'
+- 'Field moves fast: 222 leaderboard entries and FM-based segmenters already reported on BEETLE; novelty rests on
+  the pathologist taxonomy and the lesion-level external test, not on Dice'
+- OpenAlex keyword search was unavailable on 2026-11-12; rerun it before the protocol
+access_actions:
+- 'None for BEETLE: Zenodo download, no account (CC BY-NC-SA 4.0)'
+- 'None for TIGER: aws s3 --no-sign-request s3://tiger-training/wsirois/ (191 of the BEETLE development WSIs live
+  only here)'
+- 'BRACS: free registration on bracs.icar.cnr.it (no anonymous accounts); cite Brancati et al. 2022'
+- Grand Challenge account (free) to submit to the BEETLE leaderboard as a reproduction check
+candidate_journals:
+- laboratory-investigation
+- jiim
+- modern-pathology
+added_at: '2026-11-12'
+added_by: atul
+id: beetle-breast-seg
+title: Where do breast cancer segmentation models confuse in situ with invasive carcinoma? A pathologist error taxonomy
+  on out-of-fold BEETLE predictions and an external lesion-level test on BRACS
+area: computational-pathology
+source:
+  type: journal
+  title: A Multicentric Dataset for Training and Benchmarking Breast Cancer Segmentation in H&E Slides (BEETLE;
+    preprint arXiv 2510.02037)
+  authors: Lems C et al.
+  venue: IEEE Journal of Biomedical and Health Informatics (2026), open access, CC BY-NC-ND 4.0; volume and pages
+    verify
+  date: '2026'
+  url: https://doi.org/10.1109/JBHI.2026.3750456
+  doi: 10.1109/JBHI.2026.3750456
+  arxiv_id: 2510.02037v1
+  code_url: https://github.com/DIAGNijmegen/beetle
+  code_licence: Apache-2.0
+  code_note: Inference code and Docker only (no training code); trained with DIAGNijmegen/nnUNet-for-pathology (Apache-2.0).
+    Dataset on Zenodo 10.5281/zenodo.22751764 (CC BY-NC-SA 4.0, 150.89 GB) with the five per-fold nnU-Net checkpoints;
+    evaluation labels sequestered on beetle.grand-challenge.org
+study_type: Error analysis and external validation of a published multiclass tissue segmentation model (no retraining),
+  with a pathologist error taxonomy
+reporting_guideline: CLAIM 2024 (+ TRIPOD+AI external-validation items for the BRACS lesion-level analysis)
+novelty_delta: The source names invasive-to-non-invasive confusion as the most frequent error and non-invasive epithelium
+  drops to Dice 0.65 externally, but it gives no error taxonomy and no test against pathologist lesion diagnoses.
+  This study uses the released per-fold checkpoints to reproduce out-of-fold predictions, has a pathologist code
+  every in situ/invasive confusion by morphological cause, and tests on BRACS whether the predicted invasive fraction
+  separates invasive carcinoma from DCIS and from benign and atypical mimics (UDH, ADH, FEA, sclerosing lesions)
+  at a new centre and scanner.
+compute:
+  tier: runpod
+  estimate: 'Inference only, no training: about 10–20 GPU-h on one RunPod L4/A40 including I/O (~US$10–25; rough,
+    re-time on 10 slides). Downloads about 230 GB (BEETLE Zenodo 151 GB + 191 TIGER WSIs 79 GB) plus BRACS ROIs
+    (size verify); analysis on a laptop'
+est_weeks: 8
+scores:
+  fit: 5
+  feasibility: 4
+  novelty: 4
+run_id: atul-2026-11-12

@@ -17,5 +17,8 @@ notes: 'Projects used here: BRCA, LUAD/LUSC, GBM/LGG, RCC, LIHC. TCGA-LIHC: 379 
   from 478 cases, 415.1 GB; TCGA-LUSC 512 slides from 478 cases, 408.6 GB; TCGA-BRCA 1,133 slides from 1,062 cases,
   1,158.8 GB; TCGA-KIRC+KIRP+KICH 939 slides from 897 cases, 937.4 GB (about 0.8-1.0 GB per slide). Precomputed
   patch features for these slides exist on Hugging Face (see uni2h-features-tcga, virchow2-features-tcga, conch-v15-features-tcga,
-  gigapath-features-tcga), which avoids most slide downloads when only a subset needs pixels.'
+  gigapath-features-tcga), which avoids most slide downloads when only a subset needs pixels. BEETLE (datasets/beetle)
+  includes 164 TCGA-BRCA diagnostic slides in its development set (BEETLE data_overview.csv, 2026-11-12): 147 overlap
+  BCSS/TIGER and are downloaded from the TIGER bucket as 0.5 µm/px TIFFs; 17 are redistributed as TIFF on the BEETLE
+  Zenodo record.'
 last_checked: '2026-11-06'

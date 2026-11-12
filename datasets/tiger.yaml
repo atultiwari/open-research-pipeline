@@ -1,0 +1,27 @@
+id: tiger
+name: TIGER training data (Tumor InfiltratinG lymphocytes in breast cancER challenge)
+url: https://registry.opendata.aws/tiger/
+alt_urls:
+- https://tiger.grand-challenge.org/
+modality: WSI (H&E, multiresolution TIFF at 0.5 µm/px) with tissue and cell annotations; ROI PNGs
+organ_or_domain: breast cancer (HER2-positive and triple-negative; biopsies and resections)
+size: 'S3 bucket tiger-training (us-west-2), listed 2026-11-12: wsirois/wsi-level-annotations/images 196 WSIs, 79.3 GB;
+  wsibulk/images 93 WSIs, 48.3 GB; wsitils/images 82 WSIs, 36.4 GB plus tiger-til-scores-wsitils.csv (pathologist TILs
+  score per slide)'
+access: open
+licence: CC BY-NC 4.0 (annotations; RUMC and JB slides); TCGA-BRCA slides keep the original TCGA terms
+licence_notes: 'Bucket license.txt (2026-11-12): all training annotations and the RUMC and JB slides are CC BY-NC 4.0; the
+  TCGA-BRCA slides were converted from SVS to TIFF and carry the same rights as the original TCGA slides. The AWS registry
+  entry also says CC BY-NC 4.0. Non-commercial.'
+institution_country: 'Radboud University Medical Center (Netherlands); slides from RUMC, Jules Bordet Institute (Belgium)
+  and TCGA-BRCA (USA)'
+labels: 'Tissue classes (invasive tumour, tumour-associated stroma, in-situ tumour, healthy glands, necrosis not in situ,
+  inflamed stroma, rest) and lymphocyte/plasma-cell boxes in wsirois; tumour-bulk masks in wsibulk; slide-level TILs
+  scores for the 82 wsitils slides'
+citation: 'van Rijthoven M et al. Analysis of computational tumor-infiltrating lymphocytes in breast cancer from the results
+  of the TIGER challenge. Nat Commun 2026. doi:10.1038/s41467-026-72956-x'
+doi: verify
+notes: 'No account: aws s3 ls --no-sign-request s3://tiger-training/ (or plain HTTPS listing). The wsirois WSIs and
+  annotations include the BCSS-derived TCGA-BRCA regions. The 82 wsitils slides do not overlap the BEETLE development set
+  (checked by slide id, 2026-11-12). The TIGER test sets are sequestered on Grand Challenge.'
+last_checked: '2026-11-12'

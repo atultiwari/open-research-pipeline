@@ -1,0 +1,40 @@
+id: beetle
+name: BEETLE (BrEast cancEr hisTopathoLogy sEgmentation)
+url: https://zenodo.org/records/22751764
+alt_urls:
+- https://beetle.grand-challenge.org/
+- https://github.com/DIAGNijmegen/beetle
+- https://zenodo.org/records/16812932
+doi: 10.5281/zenodo.22751764
+modality: WSI (H&E, multiresolution TIFF at 0.5 µm/px) with pixel-level segmentation masks; evaluation ROIs as PNG
+organ_or_domain: breast cancer (biopsies and resections; NST, ILC, DCIS; all molecular subtypes and grades)
+size: 'Zenodo v2 (2026-10-06): 150.89 GB in four files (images.zip 147.21 GB, annotations.zip 1.82 GB, model.zip 1.86 GB,
+  data_overview.csv 0.2 MB). Development set 587 WSIs (527 patients per the paper and README); external evaluation set 54
+  WSIs from 54 patients plus 170 ROI tiles. Of the 587 development WSIs, 396 are on Zenodo and 191 (147 TCGA-BRCA, 26
+  RUMC, 18 Jules Bordet) must be downloaded from the TIGER training bucket (all 191 found under
+  wsirois/wsi-level-annotations/images/, checked 2026-11-12)'
+access: open
+licence: CC-BY-NC-SA-4.0
+licence_notes: 'Zenodo API and README: data CC BY-NC-SA 4.0 (non-commercial, share-alike: any shared derived masks or
+  annotations must carry the same licence). Code repo DIAGNijmegen/beetle: Apache-2.0 (GitHub API, 2026-11-12). The
+  JBHI article is CC BY-NC-ND 4.0 (Crossref/OpenAlex) and the arXiv preprint CC BY-NC-SA 4.0; these are article licences,
+  not data licences. Mixed provenance: the 191 TIGER-hosted slides are CC BY-NC 4.0 (RUMC, JB) or carry the original
+  TCGA terms (TCGA-BRCA), per the TIGER bucket license.txt; BEETLE redistributes 17 further TCGA-BRCA slides as TIFF under
+  its own licence. External evaluation annotations are sequestered on Grand Challenge and not released.'
+institution_country: 'Radboud University Medical Center (Nijmegen, Netherlands) with NKI (Amsterdam), Santa Chiara Hospital
+  (Trento, Italy); evaluation centres Biopticka (Pilsen, Czech Republic), UW Medicine (Seattle, USA), IRCCS Sacro Cuore Don
+  Calabria (Verona, Italy)'
+labels: 'Four classes: invasive epithelium, non-invasive epithelium (normal glands, DCIS, LCIS, ADH, apocrine metaplasia),
+  necrosis, other (stroma, inflammation, fat, calcifications, background). Dense ROI and sparse annotations; provenance per
+  slide in data_overview.csv (manual, remapped TIGER/BCSS, epithelium-model-assisted, HoVerNet-assisted). Five patient-level
+  cross-validation folds are given in data_overview.csv'
+citation: 'Lems C et al. A Multicentric Dataset for Training and Benchmarking Breast Cancer Segmentation in H&E Slides. IEEE
+  J Biomed Health Inform 2026. doi:10.1109/JBHI.2026.3750456. Preprint arXiv:2510.02037'
+notes: 'data_overview.csv (2026-11-12): development sources RUMC 237, TCGA 164, NKI 113, SCH 55, JB 18 WSIs; 436 resections,
+  151 biopsies; seven scanners (3DHistech P250 Flash II, P1000, P250 Flash III; Aperio ScanScope XT, AT2, GT 450 DX;
+  Hamamatsu NanoZoomer 2.0-RS). Evaluation: Biopticka 18, SCDC 18, UW Medicine 18 WSIs (35 biopsies, 19 resections) on
+  Hamamatsu S360, Aperio GT 450 and Roche DP 200. model.zip holds the five per-fold nnU-Net-for-pathology checkpoints
+  (fold_0 to fold_4, about 371 MB each; listed from the zip central directory), so out-of-fold predictions can be reproduced
+  without retraining. The repo download script still points to the v1 record (16812932); v1 and v2 zips have identical sizes,
+  only data_overview.csv differs. The leaderboard (no deadline) ranks by overall Dice; 222 entries, top 0.927 on 2026-11-12.'
+last_checked: '2026-11-12'
