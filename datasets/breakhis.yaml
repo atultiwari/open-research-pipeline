@@ -1,0 +1,14 @@
+id: breakhis
+name: BreakHis (Breast Cancer Histopathological Image Classification database)
+url: https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/
+modality: H&E microscopy images (700 x 460 px RGB PNG) at 40x, 100x, 200x and 400x
+organ_or_domain: breast (surgical open biopsy specimens)
+size: '82 patients. The page text says 9,109 images, but its own class and magnification tables sum to 7,909 (2,480 benign, 5,429 malignant); checked 2026-11-12'
+access: open
+licence: CC BY 4.0 (as stated on the page), with a separate note that the database may be used for non-commercial research with acknowledgement
+licence_notes: 'Mismatch on the official page: it shows a CC BY 4.0 licence but also says the data "may be used for non-commercial research". Treat as research-only until the maintainers clarify. Direct tar.gz download, no account; the page asks downloaders to fill in a form afterwards (name, email, organisation, country).'
+institution_country: VRI lab, Federal University of Parana (UFPR), with P&D Laboratory, Parana, Brazil
+labels: 'Benign vs malignant; eight subtypes: adenosis, fibroadenoma, phyllodes tumour, tubular adenoma, ductal, lobular, mucinous and papillary carcinoma; patient id and magnification in file names'
+citation: 'Spanhol FA, Oliveira LS, Petitjean C, Heutte L. A dataset for breast cancer histopathological image classification. IEEE Trans Biomed Eng 2016;63(7):1455-1462. doi:10.1109/TBME.2015.2496264'
+notes: 'Split by patient (file names carry the slide id), never by image: images of one patient are near-duplicates across magnifications. Many Kaggle mirrors exist; use the official archive.'
+last_checked: '2026-11-12'

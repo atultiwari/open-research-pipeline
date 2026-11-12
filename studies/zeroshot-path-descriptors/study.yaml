@@ -1,0 +1,97 @@
+tags:
+- vision-language
+- zero-shot
+- prompt-engineering
+- descriptor-prompts
+- calibration
+- selective-prediction
+- expert-annotation
+- low-compute
+status: new
+status_history:
+- status: new
+  date: '2026-11-12'
+  note: Added by atul
+datasets:
+- id: nct-crc-he-100k
+  role: benchmark
+- id: breakhis
+  role: external-validation
+- id: sicapv2
+  role: external-validation
+risks:
+- 'Source paper not read (paywalled, no abstract or preprint reachable 2026-11-12): its models, datasets and numbers
+  are unknown, so the replication arm is a reimplementation of the generic method, not of this paper. Atul should
+  read the PDF through institutional access before gate 1'
+- 'Crowded field: PathLang (arXiv 2610.11329, Oct 2026) already benchmarks pathologist-validated paraphrases across
+  nine VLMs; novelty rests on the descriptor-content controls (random words, swaps), calibration and the expert
+  error taxonomy. Rerun the novelty check before the protocol'
+- 'Pretraining overlap: NCT-CRC-HE-100K and BreakHis images circulate widely (papers, Twitter, YouTube, PubMed figures)
+  and may sit in PLIP/Quilt/CONCH/KEEP training data; report per-model results and treat absolute accuracy with
+  caution'
+- 'Licences: CONCH and MUSK are CC-BY-NC-ND (gated; MUSK manual approval), PathGen-CLIP-L CC-BY-NC-4.0, Quilt-LLaVA
+  CC-BY-NC-3.0, PLIP states no licence; research use only, never redistribute weights or embeddings'
+- BreakHis page states CC BY 4.0 but also says non-commercial research use; treat as research-only
+- Patient-level leakage in BreakHis (multiple images and magnifications per patient) if descriptors are tuned on
+  the same patients; tune on CRC-100K only and freeze before touching test sets
+- 'Expert time: about 2 h to write descriptors, 6-8 h to adjudicate ~300 confident errors; a second pathologist
+  for 30% of errors is needed for kappa'
+access_actions:
+- 'None for data: NCT-CRC-HE-100K/CRC-VAL-HE-7K (Zenodo, CC BY 4.0) and SICAPv2 (Mendeley Data, CC BY 4.0) are direct
+  downloads; BreakHis is a direct download with an optional post-download form'
+- 'Hugging Face: accept CONCH terms (MahmoodLab/CONCH, auto) and request MUSK (xiangjx/musk, manual approval, may
+  take days); MedGemma 1.5 4B needs Health AI Developer Foundations terms (auto)'
+- 'Open, no gating: BiomedCLIP, QuiltNet-B-16/B-32, KEEP (MIT), PLIP (no licence stated), PathGen-CLIP-L (CC-BY-NC-4.0),
+  OpenAI CLIP ViT-B/16, Qwen3-VL-4B/8B (Apache-2.0)'
+- Atul to obtain the source PDF via institutional access (Elsevier) and confirm models, datasets and target numbers
+- Find a second pathologist to re-rate ~90 confident errors blind
+candidate_journals:
+- bspc
+- jiim
+- cmig
+added_at: '2026-11-12'
+added_by: atul
+id: zeroshot-path-descriptors
+title: Do morphology descriptions really help zero-shot pathology vision-language models? Pathologist-written, LLM-written
+  and NCIt-derived class descriptors tested against random-word and swapped-descriptor controls across nine open
+  models and three organs, with calibration, selective prediction and a pathologist error taxonomy
+area: computational-pathology
+source:
+  type: journal
+  title: Zero-shot medical reasoning using vision-language models for histopathology interpretation
+  authors: Sambath L et al.
+  venue: Biomedical Signal Processing and Control, vol. 131, article 111769 (issue dated March 2027; online 2026-11-07);
+    Anna University, Chennai, India
+  date: '2026-11-07'
+  url: https://doi.org/10.1016/j.bspc.2026.111769
+  doi: 10.1016/j.bspc.2026.111769
+  code_url: verify
+  code_licence: verify (no code link found in Crossref, OpenAlex, Semantic Scholar or GitHub search, 2026-11-12)
+  code_note: Paywalled (Elsevier TDM user licence); no preprint, no abstract in Crossref/OpenAlex/Semantic Scholar/Europe
+    PMC, and ScienceDirect returned HTTP 403 to both WebFetch and the in-app browser on 2026-11-12. Models, datasets
+    and numbers are therefore unread. The 55-item reference list points to CLIP-style zero-shot classification with
+    LLM- or ontology-generated class descriptions (Menon and Vondrick; CuPL; WaffleCLIP; NCI Thesaurus; PLIP; CONCH;
+    MI-Zero; BiomedCLIP) plus calibration and conformal prediction, with colorectal (Kather), EBHI and breast datasets
+    likely; treat all of this as inference until Atul reads the PDF.
+study_type: Zero-shot benchmarking of vision-language models with controlled prompt ablations, calibration and selective-prediction
+  analysis, and pathologist error adjudication
+reporting_guideline: TRIPOD+AI (core items for evaluating a diagnostic classifier), with TRIPOD-LLM / MI-CLEAR-LLM
+  items for prompts, descriptor generation and model versions; CLAIM 2024 for the image-data items
+novelty_delta: Zero-shot pathology papers (MR-PHE, CPLIP, Noman et al. 2025, and probably the source) report gains
+  from richer class descriptions but never test whether the gain comes from the morphology described or simply from
+  adding words. This study compares pathologist-written, LLM-written and NCIt-derived descriptors with random-word,
+  shuffled and class-swapped controls across nine open pathology and general VLMs on colorectal, breast and prostate
+  patch sets, adds calibration and abstention analysis, and has a pathologist classify every confident error. PathLang
+  (2026) varies how diagnoses are phrased; it does not test descriptor content against noise controls.
+compute:
+  tier: colab
+  estimate: 'Image embeddings for ~7.2k (CRC-VAL-HE-7K) + ~7.9k (BreakHis) + SICAPv2 test patches x 9 contrastive
+    models: about 2-4 GPU-h on a free/Pro Colab T4 or L4 (or a few hours on a laptop CPU for the ViT-B models);
+    text embeddings are seconds. Descriptor generation with an open LLM (Qwen3-8B-class) ~1 GPU-h. Optional generative-VLM
+    arm (Gap 3) on 1,000 patches x 3 models: ~4-6 GPU-h on RunPod L40S, ~US$5-10.'
+est_weeks: 5
+scores:
+  fit: 5
+  feasibility: 5
+  novelty: 3
+run_id: atul-2026-11-12

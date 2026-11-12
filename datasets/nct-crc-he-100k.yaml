@@ -1,0 +1,15 @@
+id: nct-crc-he-100k
+name: NCT-CRC-HE-100K and CRC-VAL-HE-7K (colorectal H&E tissue-class patches)
+url: https://zenodo.org/records/1214456
+doi: 10.5281/zenodo.1214456
+modality: H&E image patches (224 x 224 px, 0.5 microns per pixel, PNG/TIF)
+organ_or_domain: colorectum (primary CRC, CRC liver metastases; normal tissue partly from gastrectomy specimens)
+size: 'NCT-CRC-HE-100K: 100,000 patches from 86 slides (Macenko-normalised zip ~11.7 GB; a non-normalised zip of the same size is also provided). CRC-VAL-HE-7K: 7,180 patches from 50 patients with no patient overlap with the 100K set (~0.8 GB). Zenodo API, 2026-11-12'
+access: open
+licence: CC BY 4.0
+licence_notes: 'Zenodo record licence is cc-by-4.0 (API, 2026-11-12). No gating or registration.'
+institution_country: NCT Biobank Heidelberg and University Medical Center Mannheim, Germany
+labels: 'Nine tissue classes: adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, adenocarcinoma epithelium'
+citation: 'Kather JN et al. Predicting survival from colorectal cancer histology slides using deep learning: a retrospective multicenter study. PLoS Med 2019;16(1):e1002730. doi:10.1371/journal.pmed.1002730'
+notes: 'The 100K and 7K sets come from different patients, so 100K can serve as a prompt-development pool and 7K as a held-out test set. Both are widely used zero-shot benchmarks (e.g. in the CONCH paper), so check pretraining overlap for each vision-language model. The Zenodo page says the 100K set is Macenko-normalised and gives no normalisation statement for 7K (check visually before assuming either way).'
+last_checked: '2026-11-12'
