@@ -1,0 +1,23 @@
+id: isn-anaemia-ckd-2025
+name: 'Anemia of Chronic Kidney Disease in India: Consensus Guidelines of the Indian Society of Nephrology (2025) (guideline
+  text corpus)'
+url: https://indianjnephrol.org/anemia-of-chronic-kidney-disease-in-india-consensus-guidelines-of-indian-society-of-nephrology/
+alt_urls:
+- https://doi.org/10.25259/IJN_156_2025
+modality: text (national consensus guideline)
+organ_or_domain: nephrology / anaemia of CKD (Hb thresholds, iron indices, iron therapy, ESA, HIF-PHI, transfusion), Indian
+  context
+size: Indian Journal of Nephrology 2025;35(2) supplement, pages S1-S31, with a supplementary file
+access: open
+licence: CC BY-NC-SA 4.0 (stated on the article page)
+licence_notes: 'Article page (checked 2026-11-12) states CC BY-NC-SA 4.0 and offers a free PDF; Crossref lists no licence
+  URL. NC: non-commercial use only. SA: any adapted material you share (for example derived question sets or rewritten
+  guideline summaries) must carry the same licence; simplest is to keep indexes local and share only code and aggregates.'
+institution_country: Indian Society of Nephrology, India
+labels: None (unstructured text)
+citation: 'Anemia of Chronic Kidney Disease in India: Consensus Guidelines of Indian Society of Nephrology. Indian J Nephrol.
+  2025;35(2):S1-S31. doi:10.25259/IJN_156_2025 (author list: verify)'
+notes: Replaces the 2013/2014 ISN anaemia guidance and calls itself a living document. Useful as an Indian-context
+  second corpus for anaemia questions (Indian Hb targets, ferritin/TSAT cut-offs for IV iron, cost-aware choices),
+  to test whether a retrieval system picks the national rather than the international recommendation when they differ.
+last_checked: '2026-11-12'

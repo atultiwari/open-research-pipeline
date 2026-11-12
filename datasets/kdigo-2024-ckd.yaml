@@ -1,0 +1,38 @@
+id: kdigo-2024-ckd
+name: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (guideline text
+  corpus)
+url: https://kdigo.org/guidelines/ckd-evaluation-and-management/
+alt_urls:
+- https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf
+- https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf
+- https://doi.org/10.1016/j.kint.2023.10.018
+modality: text (clinical practice guideline; recommendations, practice points, tables, figures)
+organ_or_domain: nephrology / chronic kidney disease evaluation, risk assessment, monitoring and management
+size: 'Full guideline PDF on the KDIGO site: 199 pages, about 5.8 MB, roughly 144,000 words of extracted text (pdftotext,
+  2026-11-12). Published in Kidney International 2024;105(4S):S117-S314.'
+access: open
+licence: CC BY-NC-ND 4.0 (stated in the guideline PDF and as the version-of-record licence in Crossref)
+licence_notes: 'The PDF says it is an open access article under CC BY-NC-ND 4.0, copyright 2023 KDIGO, published by
+  Elsevier for the International Society of Nephrology (checked 2026-11-12). Crossref lists CC BY-NC-ND 4.0 for the
+  version of record plus the Elsevier TDM licence. KDIGO''s FAQ says KDIGO holds the rights to all its guidelines and
+  that reuse requests go to KDIGO. NC: non-commercial use only. ND: chunk indexes, embeddings, knowledge graphs or
+  rewritten summaries built from the text are adaptations, so keep them local and never publish or share them; publish
+  only the code that builds them and aggregate results. Some figures and tables are reproduced from other publishers
+  (for example JAMA, copyright AMA, all rights reserved) and are not covered by the CC licence. A separate Crossref
+  record (Kidneys journal, doi 10.22141/2307-1257.13.2.2024.456) carries the same title under CC BY 4.0; it appears
+  to be a reprint or translation, so do not rely on it for licence terms (verify). The KDIGO page footer says only
+  "(c) 2016 KDIGO". The PDF file on the KDIGO site was uploaded in 2026-04; record its checksum, since KDIGO may post
+  corrected versions.'
+institution_country: Kidney Disease Improving Global Outcomes (KDIGO), international (Brussels-based foundation);
+  published by Elsevier for the International Society of Nephrology
+labels: None (unstructured guideline text). Contains GFR (G1-G5) and albuminuria (A1-A3) categories, the risk heat map,
+  monitoring frequency guidance, referral criteria, SGLT2 inhibitor and nonsteroidal MRA (finerenone) recommendations,
+  and discussion of kidney failure risk equations (KFRE appears on 17 lines of the extracted text)
+citation: 'Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline
+  for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314. doi:10.1016/j.kint.2023.10.018'
+notes: 'Used here as an open, current surrogate for NICE NG203 (whose terms forbid AI use outside the UK without a
+  paid licence). Download the PDF by hand into data/ (gitignored). Equations and the heat map are partly images or
+  complex tables: extract with a layout-aware parser and check tables by hand. A focused KDIGO update on CKD
+  medications was in public review in 2026 (closed 2026-11-04 per the KDIGO page): pin the 2024 version and note the
+  date. The kidney-international.org article page blocks scripts (HTTP 403); use the DOI or the KDIGO copy.'
+last_checked: '2026-11-12'

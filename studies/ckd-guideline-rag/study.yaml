@@ -1,0 +1,96 @@
+tags:
+- rag
+- graphrag
+- clinical-guidelines
+- nephrology
+- lab-medicine
+- small-models
+- llm-as-judge
+- tool-use
+- india
+status: new
+status_history:
+- status: new
+  date: '2026-11-12'
+  note: Added by atul
+datasets:
+- id: kdigo-2024-ckd
+  role: development
+- id: nhanes
+  role: development
+- id: isn-anaemia-ckd-2025
+  role: external-validation
+- id: medcalc-bench
+  role: benchmark
+risks:
+- 'NICE NG203 cannot be used: NICE''s UK Open Content Licence excludes AI use and use outside the UK; AI use needs
+  written permission, a signed licence and a fee for international users. The study therefore cannot reproduce the
+  source on its own corpus and compares on KDIGO 2024 instead'
+- 'KDIGO 2024 is CC BY-NC-ND 4.0: chunk indexes, embeddings and knowledge graphs are adaptations, so keep them local
+  and publish only code and aggregate results; never commit guideline text'
+- 'Atul is a pathologist, not a nephrologist: open-ended management answers need a nephrologist or physician as
+  second rater; recruit one before gate 2'
+- Crowded field (guideline RAG and GraphRAG papers appear monthly); KidneyTalk-open, Sulaiman et al. 2026 and Yeh
+  et al. 2026 overlap in parts. Rerun the novelty check (OpenAlex was paused on 2026-11-12) before the protocol
+- 'NHANES has few G4-G5 adults and no PTH: advanced-stage cases need perturbation or oversampling, and bone-disease
+  questions need simulated PTH'
+- Rule-computed answer keys only cover determinate and numerical questions; KDIGO wording ('can be used', ranges
+  such as 3-5%) leaves grey zones that must be pre-registered
+- MedGemma uses Health AI Developer Foundations terms (auto-gated); the Microsoft GraphRAG Azure accelerator used
+  by the source is archived, so use the microsoft/graphrag library directly (MIT)
+access_actions:
+- 'None for data: download the KDIGO 2024 PDF and the ISN anaemia guideline by hand (open, no login) and NHANES
+  2017-Mar 2020 XPT files (public, NCHS data use terms)'
+- Accept Health AI Developer Foundations terms (auto-gated) for google/medgemma-1.5-4b-it
+- RunPod account with a 24-48 GB GPU
+- 'Optional: OpenAI or Azure API key for a GPT-4o anchor run (synthetic cases only)'
+- Recruit a second rater (nephrologist or internal-medicine physician) for blinded grading of open-ended answers
+- Do not request a NICE AI licence unless Atul decides to pay; the study design does not need it
+candidate_journals:
+- jbi
+- ijmi
+- jamia
+added_at: '2026-11-12'
+added_by: atul
+id: ckd-guideline-rag
+title: Do vector RAG, GraphRAG and a deterministic calculator over an open, current CKD guideline (KDIGO 2024) make
+  small open LLMs safe for CKD lab-interpretation questions? An open-data replication of the NICE RAG/GraphRAG study
+  on NHANES-anchored cases, with rule-computed answer keys, two blinded raters and a pathologist error taxonomy
+area: clinical-data-llm
+source:
+  type: journal
+  title: Development and evaluation of Retrieval-Augmented Generation (RAG) and GraphRAG for guideline-based clinical
+    decision support in chronic kidney disease
+  authors: Sesen MB et al.
+  venue: BMJ Digital Health & AI 2026;2(1):e000041
+  date: 2026-11
+  url: https://doi.org/10.1136/bmjdh-2026-000041
+  doi: 10.1136/bmjdh-2026-000041
+  code_licence: No code released (data available on reasonable request). Article CC BY-NC 4.0.
+  code_note: 'Full text read via Europe PMC (PMC13735396). The supplement publishes the 17-feature list, the nine
+    questions, the prompt templates, the judge prompt and the clinician rubric, but not the 70 synthetic patients,
+    the reference answers or the knowledge graph. Pipelines: GPT-4o (2024-08-06) on Azure, llama-index vector RAG
+    (512-token chunks, top 5), Microsoft GraphRAG via the now-archived Azure accelerator, indexed on NICE NG203
+    only.'
+study_type: 'LLM evaluation: retrieval-augmented clinical decision support on synthetic cases, with blinded expert
+  grading and LLM-judge calibration'
+reporting_guideline: TRIPOD-LLM, plus MI-CLEAR-LLM items for model versions, decoding, prompts, retrieval settings
+  and corpus version
+novelty_delta: 'The source tested one closed model (GPT-4o) on one outdated guideline (NICE NG203, 2021) with a
+  private synthetic cohort, one rater who also wrote the answer key, and a same-model judge; KFRE failed for all
+  pipelines. This study rebuilds it on open materials: KDIGO 2024 (which covers SGLT2 inhibitors, finerenone and
+  KFRE-based referral), NHANES-anchored lab profiles, rule-computed answer keys for determinate and numerical questions,
+  small open models runnable on Indian hospital hardware, RAG versus GraphRAG with and without a calculator tool,
+  two blinded raters, a cross-family judge, and a pathologist''s taxonomy of lab-interpretation errors (units, equations,
+  staging).'
+compute:
+  tier: runpod
+  estimate: ~40-70 GPU-h on one 24-48 GB GPU (RunPod L40S/A6000) for 7 open models x 6 arms x ~1,500 case-questions
+    plus local GraphRAG indexing (~US$30-60); optional GPT-4o anchor via API ~US$10-20; case generation, rule engine
+    and analysis on a laptop
+est_weeks: 8
+scores:
+  fit: 4
+  feasibility: 4
+  novelty: 3
+run_id: atul-2026-11-12
